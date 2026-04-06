@@ -1,10 +1,10 @@
-# MVP Plan — German University AI Course Finder
+# MVP Plan — German University Course Finder
 
 ---
 
 ## What This MVP Does
 
-A user enters their academic background. The app checks if their qualification is recognised in Germany via anabin logic, tells them what they need to do next (APS, Studienkolleg, etc.), and then lets them browse AI-related bachelor's courses at ~10 curated German universities — with full course details shown on selection.
+A user enters their academic background. The app checks if their qualification is recognised in Germany via anabin logic, tells them what they need to do next (APS, Studienkolleg, etc.), and then lets them browse bachelor's courses across all subjects at ~10 curated German universities — with full course details shown on selection.
 
 ---
 
@@ -14,7 +14,7 @@ A user enters their academic background. The app checks if their qualification i
 User fills in their profile → app runs anabin check → shows result + next steps
 
 ### Flow 2 — Course Discovery
-User searches "AI" → sees matching unis on the left → selects a uni → sees AI courses at that uni → selects a course → sees full course details
+User searches by keyword (e.g. "Computer Science", "Business", "Mechanical Engineering") → sees matching unis on the left → selects a uni → sees matching courses at that uni → selects a course → sees full course details
 
 ---
 
@@ -62,7 +62,7 @@ The next steps block should be actionable — link out to APS websites, Studienk
 
 ## Section 3: Course Data Model
 
-For each university, we store the following for each AI-related course:
+For each university, we store the following for each course:
 
 ### University-Level Fields
 - University name + city
@@ -70,11 +70,11 @@ For each university, we store the following for each AI-related course:
 - General application deadline(s) (winter semester / summer semester)
 - Semester contribution (fees) — the standard semester fee charged
 
-### Course-Level Fields (per AI course at that uni)
+### Course-Level Fields (per course at that uni)
 
 | Field | Details |
 |---|---|
-| Course name | e.g. "Artificial Intelligence (B.Sc.)" |
+| Course name | e.g. "Mechanical Engineering (B.Sc.)" |
 | Degree | Bachelor of Science / Bachelor of Arts |
 | Semester | Winter only / Summer only / Both |
 | Language of instruction | German / English / Mixed |
@@ -93,23 +93,23 @@ For each university, we store the following for each AI-related course:
 ### Search & Browse Screen (main screen after verification)
 
 ```
-[ Search: "AI"              ]   [ Degree: Bachelor ] [ Semester: Winter ]
+[ Search: "Computer Science"]   [ Degree: Bachelor ] [ Semester: Winter ]
 
 LEFT PANEL                        RIGHT PANEL
 ─────────────────────             ─────────────────────────────────────
-TU Munich              →          (select a uni to see its AI courses)
+TU Munich              →          (select a uni to see matching courses)
 LMU Munich
 KIT Karlsruhe
 TU Berlin
 ...
 (~10 unis, filtered by
- whether they offer any
- AI-related course)
+ whether they offer
+ matching courses)
 ```
 
 ### Course List (after selecting a uni on the left)
 
-The right panel shows all AI-related courses at that uni as cards:
+The right panel shows all matching courses at that uni as cards:
 - Course name
 - Language of instruction
 - NC-free badge (if applicable)
@@ -124,7 +124,7 @@ Full detail panel / modal showing all 9 course-level fields listed above. This i
 
 ## Section 5: The ~10 Universities (Slots)
 
-Exact list TBD, but the data structure supports exactly this shape. Suggested candidates (all have strong AI/CS programs):
+Exact list TBD, but the data structure supports exactly this shape. Suggested candidates (broad public universities with wide program catalogs):
 
 1. TU Munich (TUM)
 2. LMU Munich
